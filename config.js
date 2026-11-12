@@ -2,10 +2,10 @@
    SİTE İÇERİĞİ — Sadece bu dosyayı düzenlemen yeterli.
    ========================================================= */
 window.SITE = {
-  name: "Adınız Soyadınız",
+  name: "Uğur EKMEKÇİ",
   title: "Mobil & Web Uygulama Geliştirici",
   bio: "Kullanıcıların hayatını kolaylaştıran uygulamalar geliştiriyorum. Aşağıda projelerime, tanıtım videoma ve sosyal medya hesaplarıma ulaşabilirsin.",
-  avatar: "", // örn: "assets/profil.jpg" (boş bırakırsan baş harfler gösterilir)
+  avatar: "assets/profil.svg", // örn: "assets/profil.jpg" (boş bırakırsan baş harfler gösterilir)
 
   // Tanıtım videosu: YouTube video ID'si VEYA mp4 dosyası
   video: {

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#00d4ff"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="0.3" cy="0.25" r="0.9">
+      <stop offset="0" stop-color="#1d2240"/>
+      <stop offset="1" stop-color="#0b0d14"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#dots)"/>
+  <circle cx="256" cy="256" r="220" fill="url(#glow)"/>
+
+  <!-- orbit rings -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#g)" stroke-width="3" opacity="0.9"/>
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5" stroke-dasharray="4 10"/>
+  <circle cx="395" cy="117" r="9" fill="#00d4ff"/>
+  <circle cx="117" cy="395" r="6" fill="#7c5cff"/>
+
+  <!-- code brackets -->
+  <g fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <polyline points="118,206 82,256 118,306"/>
+    <polyline points="394,206 430,256 394,306"/>
+  </g>
+
+  <!-- monogram -->
+  <text x="256" y="292" text-anchor="middle"
+        font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800"
+        font-size="132" letter-spacing="-4" fill="url(#g)">UE</text>
+  <rect x="206" y="320" width="100" height="6" rx="3" fill="url(#g)" opacity="0.8"/>
+</svg>
