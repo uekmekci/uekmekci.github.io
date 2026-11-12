@@ -1,0 +1,71 @@
+(function () {
+  const S = window.SITE || {};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const isImg = (s) => /\.(png|jpe?g|gif|webp|svg)$/i.test(s || "");
+
+  const ICONS = {
+    github: ["GitHub", '<path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/>'],
+    instagram: ["Instagram", '<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/>'],
+    x: ["X", '<path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.2H4.3l13.3 17.4z"/>'],
+    youtube: ["YouTube", '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>'],
+    linkedin: ["LinkedIn", '<path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/>'],
+    tiktok: ["TikTok", '<path d="M12.5 0h4c.2 2 1.4 3.9 3.3 4.7 1 .5 2.1.7 3.2.7v4a10 10 0 0 1-6.4-2.1v8.6A7.9 7.9 0 1 1 8.7 8v4.1a3.9 3.9 0 1 0 3.8 3.9V0z"/>'],
+    facebook: ["Facebook", '<path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/>'],
+    telegram: ["Telegram", '<path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.6 8.2-1.9 9c-.1.6-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5c.2-.2 0-.3-.4-.1L8 13.4l-3-.9c-.6-.2-.7-.6.1-1l11.6-4.5c.6-.2 1 .1.9 1.2z"/>'],
+    email: ["E-posta", '<path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10 7.2L2.4 6H2v.6l10 6 10-6V6h-.4L12 11.2z"/>'],
+    web: ["Web Sitesi", '<path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm7.9 7h-3.4a18 18 0 0 0-1.6-4.6A10 10 0 0 1 19.9 7zM12 2c1 1.3 1.8 3 2.4 5H9.6C10.2 5 11 3.3 12 2zM2.3 14a9.8 9.8 0 0 1 0-4h3.9a20 20 0 0 0 0 4H2.3zm.8 3h3.4c.4 1.7.9 3.2 1.6 4.6A10 10 0 0 1 3.1 17zM6.5 7H3.1a10 10 0 0 1 5-4.6C7.4 3.8 6.9 5.3 6.5 7zM12 22c-1-1.3-1.8-3-2.4-5h4.8c-.6 2-1.4 3.7-2.4 5zm2.8-7H9.2a18 18 0 0 1 0-4h5.6a18 18 0 0 1 0 4zm.3 6.6c.7-1.4 1.2-2.9 1.6-4.6h3.4a10 10 0 0 1-5 4.6zm2.7-6.6a20 20 0 0 0 0-4h3.9a9.8 9.8 0 0 1 0 4h-3.9z"/>']
+  };
+  const icon = (t) => {
+    const i = ICONS[t] || ICONS.web;
+    return { label: i[0], svg: `<svg viewBox="0 0 24 24" aria-hidden="true">${i[1]}</svg>` };
+  };
+  const href = (s) => (s.type === "email" && !/^mailto:/.test(s.url) ? "mailto:" + s.url : s.url);
+
+  // Hero
+  document.title = `${S.name || "Portfolyo"} — ${S.title || ""}`;
+  $("brand").textContent = S.name || "";
+  $("name").textContent = S.name || "";
+  $("title").textContent = S.title || "";
+  $("bio").textContent = S.bio || "";
+  $("footer-name").textContent = S.name || "";
+  $("year").textContent = new Date().getFullYear();
+  const initials = (S.name || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  $("avatar").innerHTML = S.avatar ? `<img src="${esc(S.avatar)}" alt="${esc(S.name)}">` : esc(initials);
+
+  // Socials
+  const socials = S.socials || [];
+  $("hero-socials").innerHTML = socials.map((s) => {
+    const i = icon(s.type);
+    return `<a href="${esc(href(s))}" target="_blank" rel="noopener" title="${i.label}" aria-label="${i.label}">${i.svg}</a>`;
+  }).join("");
+  $("social-cards").innerHTML = socials.map((s) => {
+    const i = icon(s.type);
+    return `<a class="social-card reveal" href="${esc(href(s))}" target="_blank" rel="noopener">${i.svg}<span>${esc(s.label || i.label)}</span></a>`;
+  }).join("");
+
+  // Video
+  const v = S.video || {};
+  const vw = $("video-wrap");
+  if (v.youtubeId) {
+    vw.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}" title="Tanıtım videosu" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  } else if (v.file) {
+    vw.innerHTML = `<video controls preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""}><source src="${esc(v.file)}"></video>`;
+  } else {
+    vw.innerHTML = `<div class="video-empty"><div><div class="play">▶</div>Tanıtım videosu yakında.<br><small>config.js içinde <code>video.youtubeId</code> veya <code>video.file</code> alanını doldur.</small></div></div>`;
+  }
+
+  // Apps
+  $("apps-grid").innerHTML = (S.apps || []).map((a) => `
+    <article class="card reveal">
+      <div class="app-icon">${isImg(a.icon) ? `<img src="${esc(a.icon)}" alt="">` : esc(a.icon || "📦")}</div>
+      <h3>${esc(a.name)}</h3>
+      <p>${esc(a.description)}</p>
+      <div class="tags">${(a.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="links">${(a.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
+    </article>`).join("");
+
+  // Scroll animation
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("show"), io.unobserve(e.target))), { threshold: 0.1 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+})();
