@@ -23,6 +23,13 @@
   const href = (s) => (s.type === "email" && !/^mailto:/.test(s.url) ? "mailto:" + s.url : s.url);
 
   const PLAY_LOGO = `<svg viewBox="0 0 24 26" aria-hidden="true" class="play-logo"><path fill="#00D7FE" d="M1.1.6C.8.9.6 1.4.6 2v22c0 .6.2 1.1.5 1.4l.1.1L13.5 13.2v-.3L1.2.5z"/><path fill="#FFCE00" d="M17.6 17.3l-4.1-4.1v-.3l4.1-4.1.1.1 4.9 2.8c1.4.8 1.4 2.1 0 2.9l-4.9 2.8z"/><path fill="#FF3A44" d="M17.7 17.2L13.5 13 1.1 25.4c.5.5 1.2.5 2.1.1l14.5-8.3"/><path fill="#00F076" d="M17.7 8.8L3.2.5C2.3 0 1.6.1 1.1.6L13.5 13z"/></svg>`;
+  const YT_PLAY = `<svg class="yt-play" viewBox="0 0 68 48" aria-hidden="true"><path fill="#f00" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z"/><path fill="#fff" d="M45 24 27 14v20z"/></svg>`;
+  const ytFace = (id, title, thumb) => `<button type="button" class="yt-face" data-yt="${esc(id)}" data-title="${esc(title)}" aria-label="${esc(title)} videosunu oynat"><img src="https://i.ytimg.com/vi/${esc(id)}/${thumb}.jpg" alt="" loading="lazy">${YT_PLAY}</button>`;
+  document.addEventListener("click", (e) => {
+    const f = e.target.closest(".yt-face");
+    if (!f) return;
+    f.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.dataset.yt)}?autoplay=1" title="${esc(f.dataset.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  });
   const set = (id, v) => { const el = $(id); if (el) el.textContent = v || ""; };
 
   // Hero
@@ -51,7 +58,9 @@
   // Apps
   $("apps-grid").innerHTML = (S.apps || []).map((a) => {
     const links = (a.links || []).filter((l) => l.url);
+    const short = a.short ? `<div class="short">${ytFace(a.short, a.name + " Short", "oar2")}</div>` : "";
     return `
+    <div class="app-row${short ? " has-short" : ""}">
     <article class="card">
       <div class="shot">${a.image ? `<img src="${esc(a.image)}" alt="${esc(a.name)} ekran görüntüsü">` : ""}</div>
       <div class="card-body">
@@ -64,7 +73,8 @@
         <div class="tags">${(a.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         ${links.length ? `<div class="links">${links.map((l) => /\/apps\/testing\//.test(l.url) ? `<button type="button" class="lk-test" data-app="${esc(a.name)}">${esc(l.label)}</button>` : /play\.google\.com\/store/.test(l.url) ? `<a class="lk-play" href="${esc(l.url)}" target="_blank" rel="noopener">${PLAY_LOGO}${esc(l.label)}</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}
       </div>
-    </article>`;
+    </article>${short}
+    </div>`;
   }).join("");
 
   // Teste katıl: Play e-postasını geliştiriciye hazır bir e-postayla gönderir (sunucu yok)
@@ -94,7 +104,7 @@
   const vw = $("video-wrap");
   const yt = (S.socials || []).find((s) => s.type === "youtube" && s.url);
   if (v.youtubeId) {
-    vw.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}" title="Tanıtım videosu" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    vw.innerHTML = ytFace(v.youtubeId, "Tanıtım", "maxresdefault");
   } else if (v.file) {
     vw.innerHTML = `<video controls preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""}><source src="${esc(v.file)}"></video>`;
   } else {

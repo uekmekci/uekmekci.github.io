@@ -34,6 +34,7 @@ window.SITE = {
       description: "101 Okey, Batak, King ve Pişti tek masada. Akıllı botlarla internetsiz oyna ya da canlı masaya otur.",
       icon: "assets/kahve-ikon.webp",
       image: "assets/kahve-ekran.webp",
+      short: "HrDy6F-vh1o",       // YouTube Short ID (boşsa gösterilmez)
       tags: ["Android", "Unity", "Çevrimiçi"],
       links: [
         { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.okeyuniverse.okey101" },
@@ -47,6 +48,7 @@ window.SITE = {
       description: "Mobil verin nereye gidiyor? Kotanı izle, veri yiyen uygulamayı bul, tek dokunuşla engelle. Hesap gerekmez.",
       icon: "assets/izpusula-ikon.webp",
       image: "assets/izpusula-ekran.webp",
+      short: "ZNMVD-byJ_s",
       tags: ["Android", "Kotlin", "Gizlilik"],
       links: [
         { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.izpusula.app" },
@@ -61,6 +63,7 @@ window.SITE = {
       description: "Mıknatıslı parçalarla kur, fizikle dene. Aynı yapı her karakterde başka davranır. Reklamsız, veri toplamaz.",
       icon: "assets/huddle-ikon.webp",
       image: "assets/huddle-ekran.webp",
+      short: "",                  // Huddle için henüz Short yok
       tags: ["Android", "Three.js", "Çocuk"],
       links: [
         { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.huddle.dilek" },
