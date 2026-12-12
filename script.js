@@ -22,50 +22,70 @@
   };
   const href = (s) => (s.type === "email" && !/^mailto:/.test(s.url) ? "mailto:" + s.url : s.url);
 
+  const PLAY_LOGO = `<svg viewBox="0 0 24 26" aria-hidden="true" class="play-logo"><path fill="#00D7FE" d="M1.1.6C.8.9.6 1.4.6 2v22c0 .6.2 1.1.5 1.4l.1.1L13.5 13.2v-.3L1.2.5z"/><path fill="#FFCE00" d="M17.6 17.3l-4.1-4.1v-.3l4.1-4.1.1.1 4.9 2.8c1.4.8 1.4 2.1 0 2.9l-4.9 2.8z"/><path fill="#FF3A44" d="M17.7 17.2L13.5 13 1.1 25.4c.5.5 1.2.5 2.1.1l14.5-8.3"/><path fill="#00F076" d="M17.7 8.8L3.2.5C2.3 0 1.6.1 1.1.6L13.5 13z"/></svg>`;
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v || ""; };
+
   // Hero
-  document.title = `${S.name || "Portfolyo"} — ${S.title || ""}`;
-  $("brand").textContent = S.name || "";
-  $("name").textContent = S.name || "";
-  $("title").textContent = S.title || "";
-  $("bio").textContent = S.bio || "";
-  $("footer-name").textContent = S.name || "";
+  set("brand", S.name); set("name", S.name); set("title", S.title);
+  set("headline", S.headline); set("bio", S.bio); set("footer-name", S.name);
   $("year").textContent = new Date().getFullYear();
   const initials = (S.name || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
-  $("avatar").innerHTML = S.avatar ? `<img src="${esc(S.avatar)}" alt="${esc(S.name)}">` : esc(initials);
+  $("avatar").innerHTML = S.avatar ? `<img src="${esc(S.avatar)}" alt="">` : esc(initials);
 
-  // Socials
-  const socials = S.socials || [];
-  $("hero-socials").innerHTML = socials.map((s) => {
-    const i = icon(s.type);
-    return `<a href="${esc(href(s))}" target="_blank" rel="noopener" title="${i.label}" aria-label="${i.label}">${i.svg}</a>`;
-  }).join("");
-  $("social-cards").innerHTML = socials.map((s) => {
-    const i = icon(s.type);
-    return `<a class="social-card reveal" href="${esc(href(s))}" target="_blank" rel="noopener">${i.svg}<span>${esc(s.label || i.label)}</span></a>`;
+  // Google Play
+  const P = S.play || {};
+  const hp = $("hero-play");
+  hp.href = P.url || "#play";
+  hp.innerHTML = `${PLAY_LOGO}<span>Google Play'de gör</span>`;
+  const pc = $("play-card");
+  pc.href = P.url || "#";
+  pc.innerHTML = `
+    <div class="play-mark">${PLAY_LOGO}</div>
+    <div class="play-text">
+      <span class="eyebrow">Google Play geliştirici sayfam</span>
+      <h2>${esc(P.developer || S.name)}</h2>
+      <p>Uygulamalarım kapalı testten çıktıkça hepsi bu sayfada yer alacak.</p>
+    </div>
+    <span class="btn primary play-go">Sayfayı aç <span class="arr">→</span></span>`;
+
+  // Apps
+  $("apps-grid").innerHTML = (S.apps || []).map((a) => {
+    const links = (a.links || []).filter((l) => l.url);
+    return `
+    <article class="card">
+      <div class="shot">${a.image ? `<img src="${esc(a.image)}" alt="${esc(a.name)} ekran görüntüsü">` : ""}</div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="app-icon">${isImg(a.icon) ? `<img src="${esc(a.icon)}" alt="">` : esc((a.name || "?")[0])}</div>
+          <div><h3>${esc(a.name)}</h3><span class="sub">${esc(a.subtitle)}</span></div>
+        </div>
+        <span class="status">${esc(a.status || "Geliştiriliyor")}</span>
+        <p>${esc(a.description)}</p>
+        <div class="tags">${(a.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        ${links.length ? `<div class="links">${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}
+      </div>
+    </article>`;
   }).join("");
 
   // Video
   const v = S.video || {};
   const vw = $("video-wrap");
+  const yt = (S.socials || []).find((s) => s.type === "youtube" && s.url);
   if (v.youtubeId) {
     vw.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}" title="Tanıtım videosu" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
   } else if (v.file) {
     vw.innerHTML = `<video controls preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""}><source src="${esc(v.file)}"></video>`;
   } else {
-    vw.innerHTML = `<div class="video-empty"><div><div class="play">▶</div>Tanıtım videosu yakında.<br><small>config.js içinde <code>video.youtubeId</code> veya <code>video.file</code> alanını doldur.</small></div></div>`;
+    vw.innerHTML = `<div class="video-empty"><div class="yt">${icon("youtube").svg}</div><strong>Video yakında</strong>
+      ${yt ? `<a class="btn ghost" href="${esc(yt.url)}" target="_blank" rel="noopener">YouTube kanalıma git</a>` : `<span>YouTube kanalım hazırlanıyor.</span>`}</div>`;
   }
 
-  // Apps
-  $("apps-grid").innerHTML = (S.apps || []).map((a) => `
-    <article class="card reveal">
-      <div class="app-icon">${isImg(a.icon) ? `<img src="${esc(a.icon)}" alt="">` : esc(a.icon || "📦")}</div>
-      <h3>${esc(a.name)}</h3>
-      <p>${esc(a.description)}</p>
-      <div class="tags">${(a.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-      <div class="links">${(a.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
-    </article>`).join("");
-
-  // Scroll animation
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("show"), io.unobserve(e.target))), { threshold: 0.1 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // Socials (boş url = "Yakında")
+  $("social-grid").innerHTML = (S.socials || []).map((s) => {
+    const i = icon(s.type);
+    const inner = `<span class="s-ico s-${esc(s.type)}">${i.svg}</span><span class="s-name">${esc(s.label || i.label)}</span>`;
+    return s.url
+      ? `<a class="social" href="${esc(href(s))}" target="_blank" rel="noopener">${inner}<span class="arr">↗</span></a>`
+      : `<div class="social soon" aria-label="${i.label} yakında">${inner}<span class="soon-tag">Yakında</span></div>`;
+  }).join("");
 })();

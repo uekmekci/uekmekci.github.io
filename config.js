@@ -1,54 +1,70 @@
 /* =========================================================
    SİTE İÇERİĞİ — Sadece bu dosyayı düzenlemen yeterli.
+   Boş bırakılan ("") linkler sitede "Yakında" olarak görünür.
    ========================================================= */
 window.SITE = {
-  name: "Uğur EKMEKÇİ",
-  title: "Mobil & Web Uygulama Geliştirici",
-  bio: "Kullanıcıların hayatını kolaylaştıran uygulamalar geliştiriyorum. Aşağıda projelerime, tanıtım videoma ve sosyal medya hesaplarıma ulaşabilirsin.",
-  avatar: "assets/profil.svg", // örn: "assets/profil.jpg" (boş bırakırsan baş harfler gösterilir)
+  name: "Uğur Ekmekçi",
+  title: "Mobil oyun ve uygulama geliştiricisi",
+  headline: "Telefonda keyifle oynanan oyunlar ve işe yarayan uygulamalar yapıyorum.",
+  bio: "Android için oyunlar ve uygulamalar geliştiriyorum. Google Play'e yüklediğim üç uygulama kapalı testte, yakında herkese açık.",
+  avatar: "assets/profil.svg",
+
+  // Google Play geliştirici sayfası
+  play: {
+    developer: "uekm",
+    url: "https://play.google.com/store/apps/developer?id=uekm"
+  },
 
   // Tanıtım videosu: YouTube video ID'si VEYA mp4 dosyası
   video: {
     youtubeId: "",          // örn: "dQw4w9WgXcQ"
     file: "",               // örn: "assets/tanitim.mp4"
-    poster: ""              // mp4 için kapak görseli (isteğe bağlı)
+    poster: ""
   },
 
-  // Uygulamalar
+  // Google Play'e yüklediğim, henüz herkese açık olmayan uygulamalar
   apps: [
     {
-      name: "Uygulama 1",
-      description: "Bu uygulamanın ne işe yaradığını anlatan kısa bir açıklama.",
-      icon: "📱",            // emoji VEYA görsel yolu: "assets/app1.png"
-      tags: ["Android", "Kotlin"],
-      links: [
-        { label: "Google Play", url: "#" },
-        { label: "GitHub", url: "#" }
-      ]
+      name: "Kahve Masası",
+      subtitle: "101 Okey & Kart Oyunları",
+      status: "Kapalı test",
+      description: "101 Okey, Batak, King ve Pişti tek masada. Akıllı botlarla internetsiz oyna ya da canlı masaya otur.",
+      icon: "assets/kahve-ikon.webp",
+      image: "assets/kahve-ekran.webp",
+      tags: ["Android", "Unity", "Çevrimiçi"],
+      links: []
     },
     {
-      name: "Uygulama 2",
-      description: "İkinci projenin kısa tanıtımı. Öne çıkan özelliklerini yaz.",
-      icon: "🌐",
-      tags: ["Web", "JavaScript"],
-      links: [{ label: "Siteyi Aç", url: "#" }]
+      name: "İz Pusula",
+      subtitle: "Mobil veri ve kota takibi",
+      status: "Kapalı test",
+      description: "Mobil verin nereye gidiyor? Kotanı izle, veri yiyen uygulamayı bul, tek dokunuşla engelle. Hesap gerekmez.",
+      icon: "assets/izpusula-ikon.webp",
+      image: "assets/izpusula-ekran.webp",
+      tags: ["Android", "Kotlin", "Gizlilik"],
+      links: [{ label: "Gizlilik", url: "https://uekmekci.github.io/izpusula/" }]
     },
     {
-      name: "Uygulama 3",
-      description: "Üçüncü proje. İstediğin kadar uygulama ekleyebilirsin.",
-      icon: "🎬",
-      tags: ["iOS", "Swift"],
-      links: [{ label: "App Store", url: "#" }]
+      name: "Huddle: Dilek Adaları",
+      subtitle: "5–13 yaş yapı oyunu",
+      status: "Kapalı test",
+      description: "Mıknatıslı parçalarla kur, fizikle dene. Aynı yapı her karakterde başka davranır. Reklamsız, veri toplamaz.",
+      icon: "assets/huddle-ikon.webp",
+      image: "assets/huddle-ekran.webp",
+      tags: ["Android", "Three.js", "Çocuk"],
+      links: []
     }
   ],
 
-  // Sosyal medya — desteklenen tipler:
-  // github, instagram, x, youtube, linkedin, tiktok, facebook, telegram, email, web
+  // Sosyal medya — url'yi doldurman yeterli. Tipler:
+  // instagram, youtube, tiktok, x, linkedin, github, facebook, telegram, email, web
   socials: [
-    { type: "github",    url: "https://github.com/" },
-    { type: "instagram", url: "https://instagram.com/" },
-    { type: "youtube",   url: "https://youtube.com/" },
-    { type: "x",         url: "https://x.com/" },
-    { type: "linkedin",  url: "https://linkedin.com/" }
+    { type: "instagram", url: "" },   // örn: "https://instagram.com/kullaniciadi"
+    { type: "youtube",   url: "" },   // örn: "https://youtube.com/@kanaladi"
+    { type: "tiktok",    url: "" },
+    { type: "x",         url: "" },
+    { type: "linkedin",  url: "" },
+    { type: "github",    url: "https://github.com/uekmekci" },
+    { type: "email",     url: "" }    // örn: "ad@ornek.com"
   ]
 };
