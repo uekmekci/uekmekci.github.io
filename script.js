@@ -62,7 +62,7 @@
         <span class="status">${esc(a.status || "Geliştiriliyor")}</span>
         <p>${esc(a.description)}</p>
         <div class="tags">${(a.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        ${links.length ? `<div class="links">${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}
+        ${links.length ? `<div class="links">${links.map((l) => /play\.google\.com\/store/.test(l.url) ? `<a class="lk-play" href="${esc(l.url)}" target="_blank" rel="noopener">${PLAY_LOGO}${esc(l.label)}</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}
       </div>
     </article>`;
   }).join("");

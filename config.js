@@ -32,7 +32,10 @@ window.SITE = {
       icon: "assets/kahve-ikon.webp",
       image: "assets/kahve-ekran.webp",
       tags: ["Android", "Unity", "Çevrimiçi"],
-      links: []
+      links: [
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.okeyuniverse.okey101" },
+        { label: "Teste katıl", url: "https://play.google.com/apps/testing/com.okeyuniverse.okey101" }
+      ]
     },
     {
       name: "İz Pusula",
@@ -42,7 +45,11 @@ window.SITE = {
       icon: "assets/izpusula-ikon.webp",
       image: "assets/izpusula-ekran.webp",
       tags: ["Android", "Kotlin", "Gizlilik"],
-      links: [{ label: "Gizlilik", url: "https://uekmekci.github.io/izpusula/" }]
+      links: [
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.izpusula.app" },
+        { label: "Teste katıl", url: "https://play.google.com/apps/testing/com.izpusula.app" },
+        { label: "Gizlilik", url: "https://uekmekci.github.io/izpusula/" }
+      ]
     },
     {
       name: "Huddle: Dilek Adaları",
@@ -52,7 +59,10 @@ window.SITE = {
       icon: "assets/huddle-ikon.webp",
       image: "assets/huddle-ekran.webp",
       tags: ["Android", "Three.js", "Çocuk"],
-      links: []
+      links: [
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.huddle.dilek" },
+        { label: "Teste katıl", url: "https://play.google.com/apps/testing/com.huddle.dilek" }
+      ]
     }
   ],
 
