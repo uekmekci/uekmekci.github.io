@@ -62,10 +62,32 @@
         <span class="status">${esc(a.status || "Geliştiriliyor")}</span>
         <p>${esc(a.description)}</p>
         <div class="tags">${(a.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        ${links.length ? `<div class="links">${links.map((l) => /play\.google\.com\/store/.test(l.url) ? `<a class="lk-play" href="${esc(l.url)}" target="_blank" rel="noopener">${PLAY_LOGO}${esc(l.label)}</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}
+        ${links.length ? `<div class="links">${links.map((l) => /\/apps\/testing\//.test(l.url) ? `<button type="button" class="lk-test" data-app="${esc(a.name)}">${esc(l.label)}</button>` : /play\.google\.com\/store/.test(l.url) ? `<a class="lk-play" href="${esc(l.url)}" target="_blank" rel="noopener">${PLAY_LOGO}${esc(l.label)}</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}
       </div>
     </article>`;
   }).join("");
+
+  // Teste katıl: Play e-postasını geliştiriciye hazır bir e-postayla gönderir (sunucu yok)
+  const dlg = $("test-dlg"), form = $("test-form"), done = $("test-done");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".lk-test");
+    if (!b) return;
+    $("test-app").textContent = b.dataset.app;
+    form.dataset.app = b.dataset.app;
+    form.hidden = false; done.hidden = true; form.reset();
+    dlg.showModal();
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const mail = $("test-mail").value.trim(), app = form.dataset.app, to = S.testerEmail || "";
+    const subject = `Teste katılmak istiyorum: ${app}`;
+    const body = `Merhaba,\n\n${app} kapalı testine katılmak istiyorum.\nGoogle Play'de kullandığım e-posta: ${mail}\n`;
+    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    $("test-to").textContent = to;
+    form.hidden = true; done.hidden = false;
+  });
+  $("test-copy").addEventListener("click", () => navigator.clipboard?.writeText(S.testerEmail || "").then(() => ($("test-copy").textContent = "Kopyalandı")));
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
 
   // Video
   const v = S.video || {};

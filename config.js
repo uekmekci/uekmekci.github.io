@@ -9,6 +9,9 @@ window.SITE = {
   bio: "Android için oyunlar ve uygulamalar geliştiriyorum. Google Play'e yüklediğim üç uygulama kapalı testte, yakında herkese açık.",
   avatar: "assets/profil.svg",
 
+  // "Teste katıl" formundan gelen e-postalar bu adrese gider (davet.html de bunu kullanır)
+  testerEmail: "wxqervv@gmail.com",
+
   // Google Play geliştirici sayfası
   play: {
     developer: "uekm",
