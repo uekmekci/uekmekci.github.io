@@ -20,7 +20,7 @@ window.SITE = {
 
   // Tanıtım videosu: YouTube video ID'si VEYA mp4 dosyası
   video: {
-    youtubeId: "",          // örn: "dQw4w9WgXcQ"
+    youtubeId: "S9PZqFCZPd4",
     file: "",               // örn: "assets/tanitim.mp4"
     poster: ""
   },
@@ -73,7 +73,7 @@ window.SITE = {
   // instagram, youtube, tiktok, x, linkedin, github, facebook, telegram, email, web
   socials: [
     { type: "instagram", url: "" },   // örn: "https://instagram.com/kullaniciadi"
-    { type: "youtube",   url: "" },   // örn: "https://youtube.com/@kanaladi"
+    { type: "youtube",   url: "https://www.youtube.com/channel/UCX2BWOb_jQo1RX1HVcXdi0A" },
     { type: "tiktok",    url: "" },
     { type: "x",         url: "" },
     { type: "linkedin",  url: "" },
