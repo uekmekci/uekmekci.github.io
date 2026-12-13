@@ -6,7 +6,7 @@ window.SITE = {
   name: "Uğur Ekmekçi",
   title: "Mobil oyun ve uygulama geliştiricisi",
   headline: "Telefonda keyifle oynanan oyunlar ve işe yarayan uygulamalar yapıyorum.",
-  bio: "Android için oyunlar ve uygulamalar geliştiriyorum. Google Play'e yüklediğim üç uygulama kapalı testte, yakında herkese açık.",
+  bio: "Android için oyunlar ve uygulamalar geliştiriyorum. Kahve Masası Google Play'de beta olarak yayında, diğer ikisi kapalı testte.",
   avatar: "assets/profil.svg",
 
   // "Teste katıl" formundan gelen e-postalar bu adrese gider (davet.html de bunu kullanır)
@@ -25,20 +25,19 @@ window.SITE = {
     poster: ""
   },
 
-  // Google Play'e yüklediğim, henüz herkese açık olmayan uygulamalar
+  // Google Play'deki uygulamalarım ("Teste katıl" linki olanlar kapalı testte)
   apps: [
     {
       name: "Kahve Masası",
       subtitle: "101 Okey & Kart Oyunları",
-      status: "Kapalı test",
+      status: "Yayında · Beta",
       description: "101 Okey, Batak, King ve Pişti tek masada. Akıllı botlarla internetsiz oyna ya da canlı masaya otur.",
       icon: "assets/kahve-ikon.webp",
       image: "assets/kahve-ekran.webp",
       short: "HrDy6F-vh1o",       // YouTube Short ID (boşsa gösterilmez)
       tags: ["Android", "Unity", "Çevrimiçi"],
       links: [
-        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.okeyuniverse.okey101" },
-        { label: "Teste katıl", url: "https://play.google.com/apps/testing/com.okeyuniverse.okey101" }
+        { label: "Google Play'den indir", url: "https://play.google.com/store/apps/details?id=com.okeyuniverse.okey101" }
       ]
     },
     {

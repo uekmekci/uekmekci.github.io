@@ -51,7 +51,7 @@
     <div class="play-text">
       <span class="eyebrow">Google Play geliştirici sayfam</span>
       <h2>${esc(P.developer || S.name)}</h2>
-      <p>Uygulamalarım kapalı testten çıktıkça hepsi bu sayfada yer alacak.</p>
+      <p>Yayındaki uygulamalarım burada. Diğerleri kapalı testten çıktıkça eklenecek.</p>
     </div>
     <span class="btn primary play-go">Sayfayı aç <span class="arr">→</span></span>`;
 
