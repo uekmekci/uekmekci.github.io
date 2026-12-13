@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261213a" />
+  <link rel="stylesheet" href="style.css?v=20261213b" />
 </head>
 <body>
   <div class="blobs" aria-hidden="true"></div>
@@ -21,7 +21,7 @@
 
   <nav class="nav">
     <div class="wrap nav-in">
-      <a href="#top" class="brand" id="brand"></a>
+      <a href="#top" class="brand"><span class="avatar" id="avatar"></span><span id="brand"></span></a>
       <div class="nav-links">
         <a href="#play">Google Play</a>
         <a href="#apps">Uygulamalar</a>
@@ -33,8 +33,7 @@
 
   <header class="hero wrap" id="top">
     <div class="hero-in" data-enter>
-      <div class="hello"><span class="avatar" id="avatar"></span><span id="name"></span> · <span id="title"></span></div>
-      <h1 id="headline"></h1>
+      <h1 class="sr-only" id="headline"></h1>
       <p class="bio" id="bio"></p>
       <div class="cta">
         <a class="btn primary" id="hero-play" target="_blank" rel="noopener"></a>
@@ -95,7 +94,7 @@
     </div>
   </dialog>
 
-  <script src="config.js?v=20261213a"></script>
-  <script src="script.js?v=20261213a"></script>
+  <script src="config.js?v=20261213b"></script>
+  <script src="script.js?v=20261213b"></script>
 </body>
 </html>

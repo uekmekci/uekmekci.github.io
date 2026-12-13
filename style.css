@@ -27,7 +27,8 @@ img{display:block;max-width:100%}
 .nav{position:sticky;top:0;z-index:20;background:rgba(243,242,238,.55);backdrop-filter:saturate(1.4) blur(14px);
   border-bottom:1px solid transparent}
 .nav-in{display:flex;justify-content:space-between;align-items:center;height:64px}
-.brand{font-weight:700;letter-spacing:-.01em}
+.brand{font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand .avatar{width:32px;height:32px}
 .nav-links{display:flex;gap:4px}
 .nav-links a{padding:8px 12px;border-radius:10px;color:var(--muted);font-size:.93rem;font-weight:500;transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--ink);background:rgba(0,0,0,.05)}
@@ -35,6 +36,7 @@ img{display:block;max-width:100%}
 /* Hero */
 .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding:56px 0 24px}
 .hero-in{max-width:640px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hello{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-weight:500;font-size:.98rem}
 .avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--ink);display:grid;place-items:center;color:#fff;font-size:.8rem}
 .avatar img{width:100%;height:100%;object-fit:cover}

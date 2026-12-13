@@ -5,8 +5,8 @@
 window.SITE = {
   name: "Uğur Ekmekçi",
   title: "Mobil oyun ve uygulama geliştiricisi",
-  headline: "Telefonda keyifle oynanan oyunlar ve işe yarayan uygulamalar yapıyorum.",
-  bio: "Android için oyunlar ve uygulamalar geliştiriyorum. Kahve Masası Google Play'de beta olarak yayında, diğer ikisi kapalı testte.",
+  headline: "Uğur Ekmekçi: Google Play uygulamaları",   // yalnızca ekran okuyucu ve arama motoru için
+  bio: "Uygulama çalışmalarım aşağıda, göz atmayı unutma.",
   avatar: "assets/profil.svg",
 
   // "Teste katıl" formundan gelen e-postalar bu adrese gider (davet.html de bunu kullanır)
@@ -78,7 +78,6 @@ window.SITE = {
     { type: "youtube",   url: "https://www.youtube.com/channel/UCX2BWOb_jQo1RX1HVcXdi0A" },
     { type: "tiktok",    url: "" },
     { type: "x",         url: "" },
-    { type: "linkedin",  url: "" },
     { type: "github",    url: "https://github.com/uekmekci" },
     { type: "email",     url: "" }    // örn: "ad@ornek.com"
   ]
