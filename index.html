@@ -13,58 +13,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261213c" />
+  <link rel="stylesheet" href="style.css?v=20261213d" />
 </head>
 <body>
   <div class="blobs" aria-hidden="true"></div>
-  <a class="skip" href="#play">İçeriğe geç</a>
+  <a class="skip" href="#bento">İçeriğe geç</a>
 
   <nav class="nav">
     <div class="wrap nav-in">
       <a href="#top" class="brand"><span class="avatar" id="avatar"></span><span id="brand"></span></a>
       <div class="nav-links">
         <a href="https://play.google.com/store/apps/developer?id=uekm" target="_blank" rel="noopener">Google Play</a>
-        <a href="#apps">Uygulamalar</a>
+        <a href="#app-0">Uygulamalar</a>
         <a href="#video">Video</a>
         <a href="#social">İletişim</a>
       </div>
     </div>
   </nav>
 
-  <header class="hero wrap" id="top">
-    <div class="hero-in" data-enter>
-      <h1 class="sr-only" id="headline"></h1>
-      <p class="bio" id="bio"></p>
+  <main class="wrap" id="top">
+    <h1 class="sr-only" id="headline"></h1>
+    <div class="bento" id="bento">
+      <section class="tile t-profile" data-enter aria-label="Hakkımda">
+        <span class="avatar avatar-lg" id="avatar-lg"></span>
+        <p class="bio" id="bio"></p>
+        <div class="facts" id="facts"></div>
+      </section>
+      <a class="tile t-play" id="play-card" target="_blank" rel="noopener" data-enter></a>
+      <!-- uygulama kutuları script.js ile buraya eklenir -->
+      <section class="tile t-video" id="video" aria-label="Tanıtım videosu"><div class="video-wrap" id="video-wrap"></div></section>
+      <a class="tile t-yt" id="yt-card" target="_blank" rel="noopener"></a>
+      <section class="tile t-social" id="social">
+        <div class="social-head"><h2>Beni takip et</h2><p>Yeni oyunlar ve güncellemeler önce buralarda.</p></div>
+        <div class="social-grid" id="social-grid"></div>
+      </section>
     </div>
-    <div id="play" class="hero-side" data-enter>
-      <a class="play-card" id="play-card" target="_blank" rel="noopener"></a>
-    </div>
-  </header>
-
-  <main>
-    <section id="apps" class="section wrap">
-      <div class="head">
-        <h2>Google Play'deki uygulamalarım</h2>
-        <p>Kahve Masası Play'de beta olarak yayında, İz Pusula ve Huddle kapalı testte.</p>
-      </div>
-      <div class="grid" id="apps-grid"></div>
-    </section>
-
-    <section id="video" class="section wrap">
-      <div class="head">
-        <h2>Tanıtım videosu</h2>
-        <p>Üç uygulamamı 50 saniyede tanıtıyorum.</p>
-      </div>
-      <div class="video-wrap" id="video-wrap"></div>
-    </section>
-
-    <section id="social" class="section wrap">
-      <div class="head">
-        <h2>Beni takip et</h2>
-        <p>Yeni oyunlar ve güncellemeler önce buralarda.</p>
-      </div>
-      <div class="social-grid" id="social-grid"></div>
-    </section>
   </main>
 
   <footer class="footer wrap">
@@ -90,7 +73,7 @@
     </div>
   </dialog>
 
-  <script src="config.js?v=20261213c"></script>
-  <script src="script.js?v=20261213c"></script>
+  <script src="config.js?v=20261213d"></script>
+  <script src="script.js?v=20261213d"></script>
 </body>
 </html>

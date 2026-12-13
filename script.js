@@ -37,7 +37,11 @@
   set("headline", S.headline); set("bio", S.bio); set("footer-name", S.name);
   $("year").textContent = new Date().getFullYear();
   const initials = (S.name || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
-  $("avatar").innerHTML = S.avatar ? `<img src="${esc(S.avatar)}" alt="">` : esc(initials);
+  const av = S.avatar ? `<img src="${esc(S.avatar)}" alt="">` : esc(initials);
+  $("avatar").innerHTML = av; $("avatar-lg").innerHTML = av;
+  const apps = S.apps || [];
+  const live = apps.filter((a) => !(a.links || []).some((l) => /\/apps\/testing\//.test(l.url))).length;
+  $("facts").innerHTML = [`${apps.length} uygulama`, live ? `${live} yayında` : "", "Android"].filter(Boolean).map((f) => `<span class="tag">${esc(f)}</span>`).join("");
 
   // Google Play
   const P = S.play || {};
@@ -45,34 +49,30 @@
   pc.href = P.url || "#";
   pc.innerHTML = `
     <div class="play-mark">${PLAY_LOGO}</div>
-    <div class="play-text">
-      <span class="eyebrow">Google Play geliştirici sayfam</span>
-      <h2>${esc(P.developer || S.name)}</h2>
-      <p>Yayındaki uygulamalarım burada. Diğerleri kapalı testten çıktıkça eklenecek.</p>
-    </div>
-    <span class="btn primary play-go">Sayfayı aç <span class="arr">→</span></span>`;
+    <span class="eyebrow">Google Play geliştirici sayfam</span>
+    <h2>${esc(P.developer || S.name)}</h2>
+    <span class="go">Sayfayı aç <span class="arr">→</span></span>`;
 
   // Apps
-  $("apps-grid").innerHTML = (S.apps || []).map((a) => {
+  let flip = false;
+  pc.insertAdjacentHTML("afterend", apps.map((a, i) => {
     const links = (a.links || []).filter((l) => l.url);
-    const short = a.short ? `<div class="short">${ytFace(a.short, a.name + " Short", "oar2")}</div>` : "";
+    const cls = a.short ? (flip = !flip, flip ? "t-app" : "t-app flip") : "t-app t-wide";
+    const short = a.short ? `<div class="tile t-short">${ytFace(a.short, a.name + " Short", "oar2")}</div>` : "";
     return `
-    <div class="app-row${short ? " has-short" : ""}">
-    <article class="card">
+    <article class="tile ${cls}" id="app-${i}">
       <div class="shot">${a.image ? `<img src="${esc(a.image)}" alt="${esc(a.name)} ekran görüntüsü">` : ""}</div>
       <div class="card-body">
         <div class="card-top">
           <div class="app-icon">${isImg(a.icon) ? `<img src="${esc(a.icon)}" alt="">` : esc((a.name || "?")[0])}</div>
-          <div><h3>${esc(a.name)}</h3><span class="sub">${esc(a.subtitle)}</span></div>
+          <div><h2>${esc(a.name)}</h2><span class="sub">${esc(a.subtitle)}</span></div>
+          <span class="status${/yayında/i.test(a.status || "") ? " live" : ""}">${esc(a.status || "Geliştiriliyor")}</span>
         </div>
-        <span class="status">${esc(a.status || "Geliştiriliyor")}</span>
         <p>${esc(a.description)}</p>
-        <div class="tags">${(a.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         ${links.length ? `<div class="links">${links.map((l) => /\/apps\/testing\//.test(l.url) ? `<button type="button" class="lk-test" data-app="${esc(a.name)}">${esc(l.label)}</button>` : /play\.google\.com\/store/.test(l.url) ? `<a class="lk-play" href="${esc(l.url)}" target="_blank" rel="noopener">${PLAY_LOGO}${esc(l.label)}</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}
       </div>
-    </article>${short}
-    </div>`;
-  }).join("");
+    </article>${short}`;
+  }).join(""));
 
   // Teste katıl: Play e-postasını geliştiriciye hazır bir e-postayla gönderir (sunucu yok)
   const dlg = $("test-dlg"), form = $("test-form"), done = $("test-done");
@@ -100,6 +100,11 @@
   const v = S.video || {};
   const vw = $("video-wrap");
   const yt = (S.socials || []).find((s) => s.type === "youtube" && s.url);
+  const yc = $("yt-card");
+  if (yt) {
+    yc.href = yt.url;
+    yc.innerHTML = `<span class="s-ico s-youtube">${icon("youtube").svg}</span><h2>YouTube kanalım</h2><p>Short'lar ve tanıtım videoları.</p><span class="go">Kanala git <span class="arr">↗</span></span>`;
+  } else yc.remove();
   if (v.youtubeId) {
     vw.innerHTML = ytFace(v.youtubeId, "Tanıtım", "maxresdefault");
   } else if (v.file) {
@@ -110,7 +115,7 @@
   }
 
   // Socials (boş url = "Yakında")
-  $("social-grid").innerHTML = (S.socials || []).map((s) => {
+  $("social-grid").innerHTML = (S.socials || []).filter((s) => !(s.type === "youtube" && s.url)).map((s) => {
     const i = icon(s.type);
     const inner = `<span class="s-ico s-${esc(s.type)}">${i.svg}</span><span class="s-name">${esc(s.label || i.label)}</span>`;
     return s.url
