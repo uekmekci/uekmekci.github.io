@@ -41,9 +41,6 @@
 
   // Google Play
   const P = S.play || {};
-  const hp = $("hero-play");
-  hp.href = P.url || "#play";
-  hp.innerHTML = `${PLAY_LOGO}<span>Google Play'de gör</span>`;
   const pc = $("play-card");
   pc.href = P.url || "#";
   pc.innerHTML = `
