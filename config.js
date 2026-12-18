@@ -43,15 +43,14 @@ window.SITE = {
     {
       name: "İz Pusula",
       subtitle: "Mobil veri ve kota takibi",
-      status: "Kapalı test",
+      status: "Yayında",
       description: "Mobil verin nereye gidiyor? Kotanı izle, veri yiyen uygulamayı bul, tek dokunuşla engelle. Hesap gerekmez.",
       icon: "assets/izpusula-ikon.webp",
       image: "assets/izpusula-ekran.webp",
       short: "ZNMVD-byJ_s",
       tags: ["Android", "Kotlin", "Gizlilik"],
       links: [
-        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.izpusula.app" },
-        { label: "Teste katıl", url: "https://play.google.com/apps/testing/com.izpusula.app" },
+        { label: "Google Play'den indir", url: "https://play.google.com/store/apps/details?id=com.izpusula.app" },
         { label: "Gizlilik", url: "https://uekmekci.github.io/izpusula/" }
       ]
     },
