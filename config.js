@@ -81,6 +81,20 @@ window.SITE = {
         { label: "Windows için indir", url: "https://github.com/uekmekci/touch-edge/releases/latest/download/TouchEdge.exe" },
         { label: "GitHub", url: "https://github.com/uekmekci/touch-edge" }
       ]
+    },
+    {
+      name: "Liman",
+      subtitle: "Windows için masaüstü kabuğu",
+      status: "Yayında",
+      description: "Görev çubuğu yerine rıhtım, başlatıcı, denetim merkezi, masaüstü saati ve hava kartı, pencere önizlemesi, ekran görüntüsü aracı. Ücretsiz ve açık kaynak.",
+      icon: "assets/liman-ikon.webp",
+      image: "assets/liman-ekran.webp",
+      short: "",
+      tags: ["Windows", "C#", "Açık kaynak"],
+      links: [
+        { label: "Windows için indir", url: "https://github.com/uekmekci/liman/releases/latest/download/Liman.exe" },
+        { label: "GitHub", url: "https://github.com/uekmekci/liman" }
+      ]
     }
   ],
 
