@@ -41,7 +41,7 @@
   $("avatar").innerHTML = av; $("avatar-lg").innerHTML = av;
   const apps = S.apps || [];
   const live = apps.filter((a) => !(a.links || []).some((l) => /\/apps\/testing\//.test(l.url))).length;
-  $("facts").innerHTML = [`${apps.length} uygulama`, live ? `${live} yayında` : "", "Android"].filter(Boolean).map((f) => `<span class="tag">${esc(f)}</span>`).join("");
+  $("facts").innerHTML = [`${apps.length} uygulama`, live ? `${live} yayında` : "", "Android ve Windows"].filter(Boolean).map((f) => `<span class="tag">${esc(f)}</span>`).join("");
 
   // Google Play
   const P = S.play || {};

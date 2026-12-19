@@ -25,7 +25,7 @@ window.SITE = {
     poster: ""
   },
 
-  // Google Play'deki uygulamalarım ("Teste katıl" linki olanlar kapalı testte)
+  // Uygulamalarım ("Teste katıl" linki olanlar kapalı testte)
   apps: [
     {
       name: "Kahve Masası",
@@ -66,6 +66,20 @@ window.SITE = {
       links: [
         { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.huddle.dilek" },
         { label: "Teste katıl", url: "https://play.google.com/apps/testing/com.huddle.dilek" }
+      ]
+    },
+    {
+      name: "Touch Edge",
+      subtitle: "Windows için touchpad kısayolları",
+      status: "Yayında",
+      description: "Dizüstünün touchpad'inde kenarı kaydır: ses, parlaklık, şarkı, pencere. Köşeye çift dokun: istediğin program açılsın. Ücretsiz ve açık kaynak.",
+      icon: "assets/touchedge-ikon.webp",
+      image: "assets/touchedge-ekran.webp",
+      short: "",
+      tags: ["Windows", "C#", "Açık kaynak"],
+      links: [
+        { label: "Windows için indir", url: "https://github.com/uekmekci/touch-edge/releases/latest/download/TouchEdge.exe" },
+        { label: "GitHub", url: "https://github.com/uekmekci/touch-edge" }
       ]
     }
   ],
