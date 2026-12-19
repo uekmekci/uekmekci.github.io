@@ -27,6 +27,7 @@ window.SITE = {
   },
 
   // Uygulamalarım ("Teste katıl" linki olanlar kapalı testte)
+  // short: dikey YouTube Short (yanında ayrı kutu). video: yatay YouTube videosu, görselin yerinde oynar.
   apps: [
     {
       name: "Kahve Masası",
@@ -35,7 +36,7 @@ window.SITE = {
       description: { tr: "101 Okey, Batak, King ve Pişti tek masada. Akıllı botlarla internetsiz oyna ya da canlı masaya otur.", en: "101 Okey, Batak, King and Pişti at one table. Play offline against smart bots or sit down at a live table." },
       icon: "assets/kahve-ikon.webp",
       image: { tr: "assets/kahve-ekran.webp", en: "assets/kahve-ekran-en.webp" },
-      short: "HrDy6F-vh1o",       // YouTube Short ID (boşsa gösterilmez)
+      short: { tr: "HrDy6F-vh1o", en: "r_U_su9fnjo" },       // YouTube Short ID (boşsa gösterilmez)
       tags: ["Android", "Unity", "Çevrimiçi"],
       links: [
         { label: { tr: "Google Play'den indir", en: "Get it on Google Play" }, url: "https://play.google.com/store/apps/details?id=com.okeyuniverse.okey101" }
@@ -48,7 +49,8 @@ window.SITE = {
       description: { tr: "Mobil verin nereye gidiyor? Kotanı izle, veri yiyen uygulamayı bul, tek dokunuşla engelle. Hesap gerekmez.", en: "Where does your mobile data go? Track your quota, find the app that eats your data and block it with one tap. No account needed." },
       icon: "assets/izpusula-ikon.webp",
       image: { tr: "assets/izpusula-ekran.webp", en: "assets/izpusula-ekran-en.webp" },
-      short: "ZNMVD-byJ_s",
+      short: { tr: "ZNMVD-byJ_s", en: "" },   // İngilizce Short yok: yerine yatay tanıtım görsel alanında oynar
+      video: { tr: "", en: "JnMW72y73TY" },
       tags: ["Android", "Kotlin", "Gizlilik"],
       links: [
         { label: { tr: "Google Play'den indir", en: "Get it on Google Play" }, url: "https://play.google.com/store/apps/details?id=com.izpusula.app" },
@@ -63,6 +65,7 @@ window.SITE = {
       icon: "assets/huddle-ikon.webp",
       image: { tr: "assets/huddle-ekran.webp", en: "assets/huddle-ekran-en.webp" },
       short: "",                  // Huddle için henüz Short yok
+      video: { tr: "egw_gQ59e1A", en: "kzkGS4nRQjM" },
       tags: ["Android", "Three.js", "Çocuk"],
       links: [
         { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.huddle.dilek" },

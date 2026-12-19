@@ -75,7 +75,9 @@ a.tile:hover .arr,.social:hover .arr{transform:translateX(3px)}
 .t-short iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .t-wide{grid-column:1/-1;flex-direction:row}
 .t-wide .shot{width:52%;aspect-ratio:auto;flex:none}
-.shot{aspect-ratio:1024/500;overflow:hidden;background:#e9e6df}
+.t-wide .shot.vid{aspect-ratio:16/9}   /* yatay video yassı alanda iki yanda siyah bırakmasın */
+.shot{position:relative;aspect-ratio:1024/500;overflow:hidden;background:#e9e6df}
+.shot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .t-app:hover .shot img{transform:scale(1.03)}
 .card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}

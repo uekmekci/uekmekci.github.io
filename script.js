@@ -84,11 +84,11 @@
   let flip = false;
   pc.insertAdjacentHTML("afterend", apps.map((a, i) => {
     const links = (a.links || []).filter((l) => l.url);
-    const cls = a.short ? (flip = !flip, flip ? "t-app" : "t-app flip") : "t-app t-wide";
-    const short = a.short ? `<div class="tile t-short">${ytFace(a.short, L(a.name) + " Short", "oar2")}</div>` : "";
+    const cls = L(a.short) ? (flip = !flip, flip ? "t-app" : "t-app flip") : "t-app t-wide";
+    const short = L(a.short) ? `<div class="tile t-short">${ytFace(L(a.short), L(a.name) + " Short", "oar2")}</div>` : "";
     return `
     <article class="tile ${cls}" id="app-${i}">
-      <div class="shot">${L(a.image) ? `<img src="${esc(L(a.image))}" alt="${esc(L(a.name))} ${t("ekran görüntüsü", "screenshot")}">` : ""}</div>
+      <div class="shot${L(a.video) ? " vid" : ""}">${L(a.video) ? ytFace(L(a.video), L(a.name), "maxresdefault") : L(a.image) ? `<img src="${esc(L(a.image))}" alt="${esc(L(a.name))} ${t("ekran görüntüsü", "screenshot")}">` : ""}</div>
       <div class="card-body">
         <div class="card-top">
           <div class="app-icon">${isImg(a.icon) ? `<img src="${esc(a.icon)}" alt="">` : esc((L(a.name) || "?")[0])}</div>
