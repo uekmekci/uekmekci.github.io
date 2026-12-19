@@ -34,7 +34,7 @@ window.SITE = {
       status: { tr: "Yayında · Beta", en: "Live · Beta" },
       description: { tr: "101 Okey, Batak, King ve Pişti tek masada. Akıllı botlarla internetsiz oyna ya da canlı masaya otur.", en: "101 Okey, Batak, King and Pişti at one table. Play offline against smart bots or sit down at a live table." },
       icon: "assets/kahve-ikon.webp",
-      image: "assets/kahve-ekran.webp",
+      image: { tr: "assets/kahve-ekran.webp", en: "assets/kahve-ekran-en.webp" },
       short: "HrDy6F-vh1o",       // YouTube Short ID (boşsa gösterilmez)
       tags: ["Android", "Unity", "Çevrimiçi"],
       links: [
@@ -42,12 +42,12 @@ window.SITE = {
       ]
     },
     {
-      name: "İz Pusula",
+      name: { tr: "İz Pusula", en: "Data Compass" },
       subtitle: { tr: "Mobil veri ve kota takibi", en: "Mobile data and quota tracker" },
       status: { tr: "Yayında", en: "Live" },
       description: { tr: "Mobil verin nereye gidiyor? Kotanı izle, veri yiyen uygulamayı bul, tek dokunuşla engelle. Hesap gerekmez.", en: "Where does your mobile data go? Track your quota, find the app that eats your data and block it with one tap. No account needed." },
       icon: "assets/izpusula-ikon.webp",
-      image: "assets/izpusula-ekran.webp",
+      image: { tr: "assets/izpusula-ekran.webp", en: "assets/izpusula-ekran-en.webp" },
       short: "ZNMVD-byJ_s",
       tags: ["Android", "Kotlin", "Gizlilik"],
       links: [
@@ -56,12 +56,12 @@ window.SITE = {
       ]
     },
     {
-      name: "Huddle: Dilek Adaları",
+      name: { tr: "Huddle: Dilek Adaları", en: "Huddle: Wish Islands" },
       subtitle: { tr: "5–13 yaş yapı oyunu", en: "Building game for ages 5–13" },
       status: { tr: "Kapalı test", en: "Closed test" },
       description: { tr: "Mıknatıslı parçalarla kur, fizikle dene. Aynı yapı her karakterde başka davranır. Reklamsız, veri toplamaz.", en: "Build with magnetic pieces and test with physics. The same build behaves differently with each character. No ads, no data collection." },
       icon: "assets/huddle-ikon.webp",
-      image: "assets/huddle-ekran.webp",
+      image: { tr: "assets/huddle-ekran.webp", en: "assets/huddle-ekran-en.webp" },
       short: "",                  // Huddle için henüz Short yok
       tags: ["Android", "Three.js", "Çocuk"],
       links: [
@@ -75,7 +75,7 @@ window.SITE = {
       status: { tr: "Yayında", en: "Live" },
       description: { tr: "Dizüstünün touchpad'inde kenarı kaydır: ses, parlaklık, şarkı, pencere. Köşeye çift dokun: istediğin program açılsın. Ücretsiz ve açık kaynak.", en: "Slide along the edge of your laptop's touchpad: volume, brightness, track, windows. Double-tap a corner to open any app. Free and open source." },
       icon: "assets/touchedge-ikon.webp",
-      image: "assets/touchedge-ekran.webp",
+      image: { tr: "assets/touchedge-ekran.webp", en: "assets/touchedge-ekran-en.webp" },
       short: "",
       tags: ["Windows", "C#", "Açık kaynak"],
       links: [
@@ -89,7 +89,7 @@ window.SITE = {
       status: { tr: "Yayında", en: "Live" },
       description: { tr: "Görev çubuğu yerine rıhtım, başlatıcı, denetim merkezi, masaüstü saati ve hava kartı, pencere önizlemesi, ekran görüntüsü aracı. Ücretsiz ve açık kaynak.", en: "A dock instead of the taskbar, plus a launcher, control center, desktop clock and weather card, window previews and a screenshot tool. Free and open source." },
       icon: "assets/liman-ikon.webp",
-      image: "assets/liman-ekran.webp",
+      image: { tr: "assets/liman-ekran.webp", en: "assets/liman-ekran-en.webp" },
       short: "",
       tags: ["Windows", "C#", "Açık kaynak"],
       links: [

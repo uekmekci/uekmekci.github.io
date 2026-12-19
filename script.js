@@ -85,18 +85,18 @@
   pc.insertAdjacentHTML("afterend", apps.map((a, i) => {
     const links = (a.links || []).filter((l) => l.url);
     const cls = a.short ? (flip = !flip, flip ? "t-app" : "t-app flip") : "t-app t-wide";
-    const short = a.short ? `<div class="tile t-short">${ytFace(a.short, a.name + " Short", "oar2")}</div>` : "";
+    const short = a.short ? `<div class="tile t-short">${ytFace(a.short, L(a.name) + " Short", "oar2")}</div>` : "";
     return `
     <article class="tile ${cls}" id="app-${i}">
-      <div class="shot">${a.image ? `<img src="${esc(a.image)}" alt="${esc(a.name)} ${t("ekran görüntüsü", "screenshot")}">` : ""}</div>
+      <div class="shot">${L(a.image) ? `<img src="${esc(L(a.image))}" alt="${esc(L(a.name))} ${t("ekran görüntüsü", "screenshot")}">` : ""}</div>
       <div class="card-body">
         <div class="card-top">
-          <div class="app-icon">${isImg(a.icon) ? `<img src="${esc(a.icon)}" alt="">` : esc((a.name || "?")[0])}</div>
-          <div><h2>${esc(a.name)}</h2><span class="sub">${esc(L(a.subtitle))}</span></div>
+          <div class="app-icon">${isImg(a.icon) ? `<img src="${esc(a.icon)}" alt="">` : esc((L(a.name) || "?")[0])}</div>
+          <div><h2>${esc(L(a.name))}</h2><span class="sub">${esc(L(a.subtitle))}</span></div>
           <span class="status${/yayında|live/i.test(L(a.status) || "") ? " live" : ""}">${esc(L(a.status) || t("Geliştiriliyor", "In development"))}</span>
         </div>
         <p>${esc(L(a.description))}</p>
-        ${links.length ? `<div class="links">${links.map((l) => /\/apps\/testing\//.test(l.url) ? `<button type="button" class="lk-test" data-app="${esc(a.name)}">${esc(L(l.label))}</button>` : /play\.google\.com\/store/.test(l.url) ? `<a class="lk-play" href="${esc(l.url)}" target="_blank" rel="noopener">${PLAY_LOGO}${esc(L(l.label))}</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(L(l.label))}</a>`).join("")}</div>` : ""}
+        ${links.length ? `<div class="links">${links.map((l) => /\/apps\/testing\//.test(l.url) ? `<button type="button" class="lk-test" data-app="${esc(L(a.name))}">${esc(L(l.label))}</button>` : /play\.google\.com\/store/.test(l.url) ? `<a class="lk-play" href="${esc(l.url)}" target="_blank" rel="noopener">${PLAY_LOGO}${esc(L(l.label))}</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(L(l.label))}</a>`).join("")}</div>` : ""}
       </div>
     </article>${short}`;
   }).join(""));
