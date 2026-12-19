@@ -1,12 +1,13 @@
 /* =========================================================
    SİTE İÇERİĞİ — Sadece bu dosyayı düzenlemen yeterli.
    Boş bırakılan ("") linkler sitede "Yakında" olarak görünür.
+   İki dilli metinler { tr: "...", en: "..." } biçimindedir; düz metin iki dilde de aynen gösterilir.
    ========================================================= */
 window.SITE = {
   name: "Uğur Ekmekçi",
-  title: "Mobil oyun ve uygulama geliştiricisi",
-  headline: "Uğur Ekmekçi: Google Play uygulamaları",   // yalnızca ekran okuyucu ve arama motoru için
-  bio: "Uygulama çalışmalarım aşağıda, göz atmayı unutma.",
+  title: { tr: "Mobil oyun ve uygulama geliştiricisi", en: "Mobile game and app developer" },
+  headline: { tr: "Uğur Ekmekçi: Google Play uygulamaları", en: "Uğur Ekmekçi: apps and games" },   // yalnızca ekran okuyucu ve arama motoru için
+  bio: { tr: "Uygulama çalışmalarım aşağıda, göz atmayı unutma.", en: "My apps are below. Take a look." },
   avatar: "assets/profil.svg",
 
   // "Teste katıl" formundan gelen e-postalar bu adrese gider (davet.html de bunu kullanır)
@@ -29,70 +30,70 @@ window.SITE = {
   apps: [
     {
       name: "Kahve Masası",
-      subtitle: "101 Okey & Kart Oyunları",
-      status: "Yayında · Beta",
-      description: "101 Okey, Batak, King ve Pişti tek masada. Akıllı botlarla internetsiz oyna ya da canlı masaya otur.",
+      subtitle: { tr: "101 Okey & Kart Oyunları", en: "101 Okey & card games" },
+      status: { tr: "Yayında · Beta", en: "Live · Beta" },
+      description: { tr: "101 Okey, Batak, King ve Pişti tek masada. Akıllı botlarla internetsiz oyna ya da canlı masaya otur.", en: "101 Okey, Batak, King and Pişti at one table. Play offline against smart bots or sit down at a live table." },
       icon: "assets/kahve-ikon.webp",
       image: "assets/kahve-ekran.webp",
       short: "HrDy6F-vh1o",       // YouTube Short ID (boşsa gösterilmez)
       tags: ["Android", "Unity", "Çevrimiçi"],
       links: [
-        { label: "Google Play'den indir", url: "https://play.google.com/store/apps/details?id=com.okeyuniverse.okey101" }
+        { label: { tr: "Google Play'den indir", en: "Get it on Google Play" }, url: "https://play.google.com/store/apps/details?id=com.okeyuniverse.okey101" }
       ]
     },
     {
       name: "İz Pusula",
-      subtitle: "Mobil veri ve kota takibi",
-      status: "Yayında",
-      description: "Mobil verin nereye gidiyor? Kotanı izle, veri yiyen uygulamayı bul, tek dokunuşla engelle. Hesap gerekmez.",
+      subtitle: { tr: "Mobil veri ve kota takibi", en: "Mobile data and quota tracker" },
+      status: { tr: "Yayında", en: "Live" },
+      description: { tr: "Mobil verin nereye gidiyor? Kotanı izle, veri yiyen uygulamayı bul, tek dokunuşla engelle. Hesap gerekmez.", en: "Where does your mobile data go? Track your quota, find the app that eats your data and block it with one tap. No account needed." },
       icon: "assets/izpusula-ikon.webp",
       image: "assets/izpusula-ekran.webp",
       short: "ZNMVD-byJ_s",
       tags: ["Android", "Kotlin", "Gizlilik"],
       links: [
-        { label: "Google Play'den indir", url: "https://play.google.com/store/apps/details?id=com.izpusula.app" },
-        { label: "Gizlilik", url: "https://uekmekci.github.io/izpusula/" }
+        { label: { tr: "Google Play'den indir", en: "Get it on Google Play" }, url: "https://play.google.com/store/apps/details?id=com.izpusula.app" },
+        { label: { tr: "Gizlilik", en: "Privacy" }, url: "https://uekmekci.github.io/izpusula/" }
       ]
     },
     {
       name: "Huddle: Dilek Adaları",
-      subtitle: "5–13 yaş yapı oyunu",
-      status: "Kapalı test",
-      description: "Mıknatıslı parçalarla kur, fizikle dene. Aynı yapı her karakterde başka davranır. Reklamsız, veri toplamaz.",
+      subtitle: { tr: "5–13 yaş yapı oyunu", en: "Building game for ages 5–13" },
+      status: { tr: "Kapalı test", en: "Closed test" },
+      description: { tr: "Mıknatıslı parçalarla kur, fizikle dene. Aynı yapı her karakterde başka davranır. Reklamsız, veri toplamaz.", en: "Build with magnetic pieces and test with physics. The same build behaves differently with each character. No ads, no data collection." },
       icon: "assets/huddle-ikon.webp",
       image: "assets/huddle-ekran.webp",
       short: "",                  // Huddle için henüz Short yok
       tags: ["Android", "Three.js", "Çocuk"],
       links: [
         { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.huddle.dilek" },
-        { label: "Teste katıl", url: "https://play.google.com/apps/testing/com.huddle.dilek" }
+        { label: { tr: "Teste katıl", en: "Join the test" }, url: "https://play.google.com/apps/testing/com.huddle.dilek" }
       ]
     },
     {
       name: "Touch Edge",
-      subtitle: "Windows için touchpad kısayolları",
-      status: "Yayında",
-      description: "Dizüstünün touchpad'inde kenarı kaydır: ses, parlaklık, şarkı, pencere. Köşeye çift dokun: istediğin program açılsın. Ücretsiz ve açık kaynak.",
+      subtitle: { tr: "Windows için touchpad kısayolları", en: "Touchpad shortcuts for Windows" },
+      status: { tr: "Yayında", en: "Live" },
+      description: { tr: "Dizüstünün touchpad'inde kenarı kaydır: ses, parlaklık, şarkı, pencere. Köşeye çift dokun: istediğin program açılsın. Ücretsiz ve açık kaynak.", en: "Slide along the edge of your laptop's touchpad: volume, brightness, track, windows. Double-tap a corner to open any app. Free and open source." },
       icon: "assets/touchedge-ikon.webp",
       image: "assets/touchedge-ekran.webp",
       short: "",
       tags: ["Windows", "C#", "Açık kaynak"],
       links: [
-        { label: "Windows için indir", url: "https://github.com/uekmekci/touch-edge/releases/latest/download/TouchEdge.exe" },
+        { label: { tr: "Windows için indir", en: "Download for Windows" }, url: "https://github.com/uekmekci/touch-edge/releases/latest/download/TouchEdge.exe" },
         { label: "GitHub", url: "https://github.com/uekmekci/touch-edge" }
       ]
     },
     {
       name: "Liman",
-      subtitle: "Windows için masaüstü kabuğu",
-      status: "Yayında",
-      description: "Görev çubuğu yerine rıhtım, başlatıcı, denetim merkezi, masaüstü saati ve hava kartı, pencere önizlemesi, ekran görüntüsü aracı. Ücretsiz ve açık kaynak.",
+      subtitle: { tr: "Windows için masaüstü kabuğu", en: "Desktop shell for Windows" },
+      status: { tr: "Yayında", en: "Live" },
+      description: { tr: "Görev çubuğu yerine rıhtım, başlatıcı, denetim merkezi, masaüstü saati ve hava kartı, pencere önizlemesi, ekran görüntüsü aracı. Ücretsiz ve açık kaynak.", en: "A dock instead of the taskbar, plus a launcher, control center, desktop clock and weather card, window previews and a screenshot tool. Free and open source." },
       icon: "assets/liman-ikon.webp",
       image: "assets/liman-ekran.webp",
       short: "",
       tags: ["Windows", "C#", "Açık kaynak"],
       links: [
-        { label: "Windows için indir", url: "https://github.com/uekmekci/liman/releases/latest/download/Liman.exe" },
+        { label: { tr: "Windows için indir", en: "Download for Windows" }, url: "https://github.com/uekmekci/liman/releases/latest/download/Liman.exe" },
         { label: "GitHub", url: "https://github.com/uekmekci/liman" }
       ]
     }

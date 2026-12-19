@@ -13,20 +13,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261213d" />
+  <link rel="stylesheet" href="style.css?v=20261220a" />
 </head>
 <body>
   <div class="blobs" aria-hidden="true"></div>
-  <a class="skip" href="#bento">İçeriğe geç</a>
+  <a class="skip" href="#bento" data-en="Skip to content">İçeriğe geç</a>
 
   <nav class="nav">
     <div class="wrap nav-in">
       <a href="#top" class="brand"><span class="avatar" id="avatar"></span><span id="brand"></span></a>
       <div class="nav-links">
         <a href="https://play.google.com/store/apps/developer?id=uekm" target="_blank" rel="noopener">Google Play</a>
-        <a href="#app-0">Uygulamalar</a>
+        <a href="#app-0" data-en="Apps">Uygulamalar</a>
         <a href="#video">Video</a>
-        <a href="#social">İletişim</a>
+        <a href="#social" data-en="Contact">İletişim</a>
+        <button type="button" class="lang" id="lang"></button>
       </div>
     </div>
   </nav>
@@ -34,17 +35,17 @@
   <main class="wrap" id="top">
     <h1 class="sr-only" id="headline"></h1>
     <div class="bento" id="bento">
-      <section class="tile t-profile" data-enter aria-label="Hakkımda">
+      <section class="tile t-profile" data-enter aria-label="Hakkımda" data-en-aria="About me">
         <span class="avatar avatar-lg" id="avatar-lg"></span>
         <p class="bio" id="bio"></p>
         <div class="facts" id="facts"></div>
       </section>
       <a class="tile t-play" id="play-card" target="_blank" rel="noopener" data-enter></a>
       <!-- uygulama kutuları script.js ile buraya eklenir -->
-      <section class="tile t-video" id="video" aria-label="Tanıtım videosu"><div class="video-wrap" id="video-wrap"></div></section>
+      <section class="tile t-video" id="video" aria-label="Tanıtım videosu" data-en-aria="Promo video"><div class="video-wrap" id="video-wrap"></div></section>
       <a class="tile t-yt" id="yt-card" target="_blank" rel="noopener"></a>
       <section class="tile t-social" id="social">
-        <div class="social-head"><h2>Beni takip et</h2><p>Yeni oyunlar ve güncellemeler önce buralarda.</p></div>
+        <div class="social-head"><h2 data-en="Follow me">Beni takip et</h2><p data-en="New games and updates show up here first.">Yeni oyunlar ve güncellemeler önce buralarda.</p></div>
         <div class="social-grid" id="social-grid"></div>
       </section>
     </div>
@@ -52,28 +53,28 @@
 
   <footer class="footer wrap">
     <span>© <span id="year"></span> <span id="footer-name"></span></span>
-    <a href="#top">Başa dön ↑</a>
+    <a href="#top" data-en="Back to top ↑">Başa dön ↑</a>
   </footer>
 
   <dialog id="test-dlg" class="dlg" aria-labelledby="test-title">
-    <button type="button" class="dlg-x" data-close aria-label="Kapat">×</button>
-    <h3 id="test-title"><span id="test-app"></span> testine katıl</h3>
+    <button type="button" class="dlg-x" data-close aria-label="Kapat" data-en-aria="Close">×</button>
+    <h3 id="test-title"></h3>
     <form id="test-form">
-      <p>Kapalı teste seni eklemem için Google Play'de kullandığın e-posta adresini yaz. Ekleyince katılma linkini bu adrese gönderiyorum.</p>
-      <label for="test-mail">Play Store e-postan</label>
-      <input id="test-mail" type="email" name="email" required autocomplete="email" placeholder="ornek@gmail.com" />
-      <button class="btn primary" type="submit">E-postayı gönder</button>
-      <small>Gönder'e basınca e-posta uygulaman hazır bir mesajla açılır; orada da Gönder'e basman yeterli.</small>
+      <p data-en="To add you to the closed test, enter the email address you use on Google Play. Once you're added, I'll send the join link to that address.">Kapalı teste seni eklemem için Google Play'de kullandığın e-posta adresini yaz. Ekleyince katılma linkini bu adrese gönderiyorum.</p>
+      <label for="test-mail" data-en="Your Play Store email">Play Store e-postan</label>
+      <input id="test-mail" type="email" name="email" required autocomplete="email" placeholder="ornek@gmail.com" data-en-ph="example@gmail.com" />
+      <button class="btn primary" type="submit" data-en="Send email">E-postayı gönder</button>
+      <small data-en="When you press Send, your email app opens with a ready message. Just press Send there too.">Gönder'e basınca e-posta uygulaman hazır bir mesajla açılır; orada da Gönder'e basman yeterli.</small>
     </form>
     <div id="test-done" hidden>
-      <p><strong>E-posta uygulaman açıldı.</strong> Mesajı göndermeyi unutma.</p>
-      <p>Açılmadıysa adresini şu adrese yazman yeterli:</p>
-      <div class="copy-row"><code id="test-to"></code><button type="button" class="btn ghost" id="test-copy">Kopyala</button></div>
-      <button type="button" class="btn primary" data-close>Tamam</button>
+      <p><strong data-en="Your email app has opened.">E-posta uygulaman açıldı.</strong> <span data-en="Don't forget to send the message.">Mesajı göndermeyi unutma.</span></p>
+      <p data-en="If it didn't open, just send your address to:">Açılmadıysa adresini şu adrese yazman yeterli:</p>
+      <div class="copy-row"><code id="test-to"></code><button type="button" class="btn ghost" id="test-copy" data-en="Copy">Kopyala</button></div>
+      <button type="button" class="btn primary" data-close data-en="OK">Tamam</button>
     </div>
   </dialog>
 
-  <script src="config.js?v=20261213d"></script>
-  <script src="script.js?v=20261213d"></script>
+  <script src="config.js?v=20261220a"></script>
+  <script src="script.js?v=20261220a"></script>
 </body>
 </html>
