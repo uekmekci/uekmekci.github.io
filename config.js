@@ -5,7 +5,7 @@
    ========================================================= */
 window.SITE = {
   name: "Uğur Ekmekçi",
-  title: { tr: "Mobil oyun ve uygulama geliştiricisi", en: "Mobile game and app developer" },
+  title: { tr: "Mobil Oyun ve Program Geliştiricisi", en: "Mobile Game and Software Developer" },
   headline: { tr: "Uğur Ekmekçi: Google Play uygulamaları", en: "Uğur Ekmekçi: apps and games" },   // yalnızca ekran okuyucu ve arama motoru için
   bio: { tr: "Uygulama çalışmalarım aşağıda, göz atmayı unutma.", en: "My apps are below. Take a look." },
   avatar: "assets/profil.svg",
