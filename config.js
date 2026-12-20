@@ -87,7 +87,7 @@ window.SITE = {
       ]
     },
     {
-      name: "Liman",
+      name: "Win Bar Desktop",
       subtitle: { tr: "Windows için masaüstü kabuğu", en: "Desktop shell for Windows" },
       status: { tr: "Yayında", en: "Live" },
       description: { tr: "Görev çubuğu yerine rıhtım, başlatıcı, denetim merkezi, masaüstü saati ve hava kartı, pencere önizlemesi, ekran görüntüsü aracı. Ücretsiz ve açık kaynak.", en: "A dock instead of the taskbar, plus a launcher, control center, desktop clock and weather card, window previews and a screenshot tool. Free and open source." },
@@ -96,8 +96,8 @@ window.SITE = {
       short: "",
       tags: ["Windows", "C#", "Açık kaynak"],
       links: [
-        { label: { tr: "Windows için indir", en: "Download for Windows" }, url: "https://github.com/uekmekci/liman/releases/latest/download/Liman.exe" },
-        { label: "GitHub", url: "https://github.com/uekmekci/liman" }
+        { label: { tr: "Windows için indir", en: "Download for Windows" }, url: "https://github.com/uekmekci/win-bar-desktop/releases/latest/download/WinBarDesktop.exe" },
+        { label: "GitHub", url: "https://github.com/uekmekci/win-bar-desktop" }
       ]
     }
   ],
