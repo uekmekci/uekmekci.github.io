@@ -32,7 +32,7 @@ window.SITE = {
     {
       name: "Kahve Masası",
       subtitle: { tr: "101 Okey & Kart Oyunları", en: "101 Okey & card games" },
-      status: { tr: "Yayında · Beta", en: "Live · Beta" },
+      status: { tr: "Yayında", en: "Live" },
       description: { tr: "101 Okey, Batak, King ve Pişti tek masada. Akıllı botlarla internetsiz oyna ya da canlı masaya otur.", en: "101 Okey, Batak, King and Pişti at one table. Play offline against smart bots or sit down at a live table." },
       icon: "assets/kahve-ikon.webp",
       image: { tr: "assets/kahve-ekran.webp", en: "assets/kahve-ekran-en.webp" },
