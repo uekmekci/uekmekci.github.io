@@ -42,7 +42,7 @@
 
   // Hero
   set("brand", S.name); set("name", S.name); set("title", L(S.title));
-  set("headline", L(S.headline)); set("bio", L(S.bio)); set("footer-name", S.name);
+  set("headline", L(S.headline)); set("bio", L(S.bio)); set("about", L(S.about)); set("footer-name", S.name);
 
   // Sayfadaki sabit metinler Türkçe yazılıdır; İngilizce karşılıkları data-en* özniteliklerinde durur.
   document.documentElement.lang = lang;
@@ -86,10 +86,16 @@
     const links = (a.links || []).filter((l) => l.url);
     const cls = L(a.short) ? (flip = !flip, flip ? "t-app" : "t-app flip") : "t-app t-wide";
     const short = L(a.short) ? `<div class="tile t-short">${ytFace(L(a.short), L(a.name) + " Short", "oar2")}</div>` : "";
+    const shots = t("ekran görüntüleri", "screenshots"), phones = L(a.phones) || [];
+    // Telefon çerçevesi: yatay video telefonun içinde oynar; yoksa dikey ekran görüntüleri; o da yoksa düz görsel
+    const media = L(a.video) ? `<div class="stage land"><div class="phone">${ytFace(L(a.video), L(a.name), "maxresdefault")}</div></div>`
+      : phones.length ? `<div class="stage" role="img" aria-label="${esc(L(a.name))} ${shots}">${phones.map((p) => `<div class="phone"><img src="${esc(p)}" alt="" loading="lazy"></div>`).join("")}</div>`
+      : `<div class="shot">${L(a.image) ? `<img src="${esc(L(a.image))}" alt="${esc(L(a.name))} ${t("ekran görüntüsü", "screenshot")}">` : ""}</div>`;
     return `
-    <article class="tile ${cls}" id="app-${i}">
-      <div class="shot${L(a.video) ? " vid" : ""}">${L(a.video) ? ytFace(L(a.video), L(a.name), "maxresdefault") : L(a.image) ? `<img src="${esc(L(a.image))}" alt="${esc(L(a.name))} ${t("ekran görüntüsü", "screenshot")}">` : ""}</div>
+    <article class="tile ${cls}${a.featured ? " featured" : ""}" id="app-${i}"${a.color ? ` style="--app:${esc(a.color)}"` : ""}>
+      ${media}
       <div class="card-body">
+        ${a.featured ? `<span class="eyebrow">${t("Öne çıkan", "Featured")}</span>` : ""}
         <div class="card-top">
           <div class="app-icon">${isImg(a.icon) ? `<img src="${esc(a.icon)}" alt="">` : esc((L(a.name) || "?")[0])}</div>
           <div><h2>${esc(L(a.name))}</h2><span class="sub">${esc(L(a.subtitle))}</span></div>

@@ -8,6 +8,7 @@ window.SITE = {
   title: { tr: "Mobil Oyun ve Program Geliştiricisi", en: "Mobile Game and Software Developer" },
   headline: { tr: "Uğur Ekmekçi: Google Play uygulamaları", en: "Uğur Ekmekçi: apps and games" },   // yalnızca ekran okuyucu ve arama motoru için
   bio: { tr: "Uygulama çalışmalarım aşağıda, göz atmayı unutma.", en: "My apps are below. Take a look." },
+  about: { tr: "Android için oyunlar ve uygulamalar, Windows için küçük araçlar geliştiriyorum. Fikirden mağazaya kadar her aşamasını kendim yapıyorum.", en: "I build games and apps for Android and small tools for Windows, and I do every step myself, from the idea to the store." },
   avatar: "assets/profil.svg",
 
   // "Teste katıl" formundan gelen e-postalar bu adrese gider (davet.html de bunu kullanır)
@@ -27,6 +28,7 @@ window.SITE = {
   },
 
   // Uygulamalarım ("Teste katıl" linki olanlar kapalı testte)
+  // phones: telefon çerçevesinde gösterilen dikey ekran görüntüleri (ortadaki ilk sırada). color: kutunun rengi. featured: öne çıkan uygulama.
   // short: dikey YouTube Short (yanında ayrı kutu). video: yatay YouTube videosu, görselin yerinde oynar.
   apps: [
     {
@@ -36,6 +38,9 @@ window.SITE = {
       description: { tr: "101 Okey, Batak, King ve Pişti tek masada. Akıllı botlarla internetsiz oyna ya da canlı masaya otur.", en: "101 Okey, Batak, King and Pişti at one table. Play offline against smart bots or sit down at a live table." },
       icon: "assets/kahve-ikon.webp",
       image: { tr: "assets/kahve-ekran.webp", en: "assets/kahve-ekran-en.webp" },
+      phones: ["assets/kahve-tel-1.webp", "assets/kahve-tel-2.webp", "assets/kahve-tel-3.webp"],
+      color: "#1d5a44",
+      featured: true,
       short: { tr: "HrDy6F-vh1o", en: "r_U_su9fnjo" },       // YouTube Short ID (boşsa gösterilmez)
       tags: ["Android", "Unity", "Çevrimiçi"],
       links: [
@@ -49,6 +54,8 @@ window.SITE = {
       description: { tr: "Mobil verin nereye gidiyor? Kotanı izle, veri yiyen uygulamayı bul, tek dokunuşla engelle. Hesap gerekmez.", en: "Where does your mobile data go? Track your quota, find the app that eats your data and block it with one tap. No account needed." },
       icon: "assets/izpusula-ikon.webp",
       image: { tr: "assets/izpusula-ekran.webp", en: "assets/izpusula-ekran-en.webp" },
+      phones: { tr: ["assets/izpusula-tel-1.webp", "assets/izpusula-tel-2.webp", "assets/izpusula-tel-3.webp"], en: ["assets/izpusula-tel-1-en.webp", "assets/izpusula-tel-2-en.webp", "assets/izpusula-tel-3-en.webp"] },
+      color: "#12313b",
       short: { tr: "ZNMVD-byJ_s", en: "" },   // İngilizce Short yok: yerine yatay tanıtım görsel alanında oynar
       video: { tr: "", en: "JnMW72y73TY" },
       tags: ["Android", "Kotlin", "Gizlilik"],
@@ -64,6 +71,7 @@ window.SITE = {
       description: { tr: "Mıknatıslı parçalarla kur, fizikle dene. Aynı yapı her karakterde başka davranır. Reklamsız, veri toplamaz.", en: "Build with magnetic pieces and test with physics. The same build behaves differently with each character. No ads, no data collection." },
       icon: "assets/huddle-ikon.webp",
       image: { tr: "assets/huddle-ekran.webp", en: "assets/huddle-ekran-en.webp" },
+      color: "#6fb8e6",
       short: "",                  // Huddle için henüz Short yok
       video: { tr: "egw_gQ59e1A", en: "kzkGS4nRQjM" },
       tags: ["Android", "Three.js", "Çocuk"],
@@ -79,6 +87,7 @@ window.SITE = {
       description: { tr: "Dizüstünün touchpad'inde kenarı kaydır: ses, parlaklık, şarkı, pencere. Köşeye çift dokun: istediğin program açılsın. Ücretsiz ve açık kaynak.", en: "Slide along the edge of your laptop's touchpad: volume, brightness, track, windows. Double-tap a corner to open any app. Free and open source." },
       icon: "assets/touchedge-ikon.webp",
       image: { tr: "assets/touchedge-ekran.webp", en: "assets/touchedge-ekran-en.webp" },
+      color: "#3d4d48",
       short: "",
       tags: ["Windows", "C#", "Açık kaynak"],
       links: [
@@ -93,6 +102,7 @@ window.SITE = {
       description: { tr: "Görev çubuğu yerine rıhtım, başlatıcı, denetim merkezi, masaüstü saati ve hava kartı, pencere önizlemesi, ekran görüntüsü aracı. Ücretsiz ve açık kaynak.", en: "A dock instead of the taskbar, plus a launcher, control center, desktop clock and weather card, window previews and a screenshot tool. Free and open source." },
       icon: "assets/liman-ikon.webp",
       image: { tr: "assets/liman-ekran.webp", en: "assets/liman-ekran-en.webp" },
+      color: "#59556a",
       short: "",
       tags: ["Windows", "C#", "Açık kaynak"],
       links: [
