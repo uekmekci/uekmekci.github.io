@@ -147,6 +147,41 @@
       ${yt ? `<a class="btn ghost" href="${esc(yt.url)}" target="_blank" rel="noopener">${t("YouTube kanalıma git", "Go to my YouTube channel")}</a>` : `<span>${t("YouTube kanalım hazırlanıyor.", "My YouTube channel is on its way.")}</span>`}</div>`;
   }
 
+  // Taşkın videoları: görünürken sessiz döner, dokununca baştan ve sesli oynar
+  const C = S.clips, cb = $("clips");
+  if (C && cb) {
+    cb.style.setProperty("--app", C.color);
+    cb.innerHTML = `
+      <div class="card-top">
+        <div class="app-icon"><img src="${esc(C.icon)}" alt=""></div>
+        <div><h2>${esc(L(C.name))}</h2><span class="sub">${esc(L(C.subtitle))}</span></div>
+        <div class="links">${C.links.map((s) => {
+          const i = icon(s.type);
+          return s.url ? `<a class="lk-soc" href="${esc(s.url)}" target="_blank" rel="noopener">${i.svg}${i.label}</a>` : `<span class="lk-soc soon">${i.svg}${i.label} · ${t("Yakında", "Soon")}</span>`;
+        }).join("")}</div>
+      </div>
+      <div class="clips-bar"><p>${esc(L(C.description))}</p><button type="button" class="clip-stop"></button></div>
+      <div class="clips">${C.items.map((c) => `<figure class="clip"><button type="button" aria-pressed="false" aria-label="${esc(t(L(c.title) + " videosunun sesi", "Sound of the " + L(c.title) + " video"))}"><video src="${esc(c.file)}.mp4" poster="${esc(c.file)}.webp" muted loop playsinline preload="none"></video><svg class="ses" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="acik" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="kapali" d="m16 9.5 5 5m0-5-5 5"/></svg></button><figcaption>${esc(L(c.title))}</figcaption></figure>`).join("")}</div>`;
+    const vids = [...cb.querySelectorAll("video")], stop = cb.querySelector(".clip-stop"), seen = new Set();
+    let off = matchMedia("(prefers-reduced-motion:reduce)").matches || !!navigator.connection?.saveData;
+    const run = (v) => ((seen.has(v) && !off) || !v.muted ? v.play().catch(() => {}) : v.pause());
+    const sound = (v, on) => { v.muted = !on; v.parentNode.setAttribute("aria-pressed", on); };
+    const label = () => (stop.textContent = off ? t("Oynat", "Play") : t("Durdur", "Pause"));
+    label();
+    stop.addEventListener("click", () => { off = !off; label(); vids.forEach((v) => { sound(v, false); run(v); }); });
+    cb.addEventListener("click", (e) => {
+      const v = e.target.closest(".clip button")?.firstElementChild;
+      if (!v) return;
+      const on = v.muted;
+      vids.forEach((o) => { sound(o, on && o === v); if (!o.muted) o.currentTime = 0; run(o); });
+    });
+    const io = new IntersectionObserver((es) => es.forEach(({ target: v, intersectionRatio: r }) => {
+      if (r > .59) seen.add(v); else { seen.delete(v); sound(v, false); }
+      run(v);
+    }), { threshold: .6 });
+    vids.forEach((v) => io.observe(v));
+  } else cb?.remove();
+
   // Socials (boş url = "Yakında")
   $("social-grid").innerHTML = (S.socials || []).filter((s) => !(s.type === "youtube" && s.url)).map((s) => {
     const i = icon(s.type);

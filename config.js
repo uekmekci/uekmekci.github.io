@@ -27,6 +27,26 @@ window.SITE = {
     poster: ""
   },
 
+  // Taşkın: fizik simülasyonu videoları. file: uzantısız yol (yanında .mp4 ve .webp durur). url'si boş hesap "Yakında" görünür.
+  clips: {
+    name: "Taşkın",
+    subtitle: { tr: "Fizik simülasyonu videoları", en: "Physics simulation videos" },
+    description: { tr: "Toplar, çarklar, yıkılan kuleler. Görüntüyü de sesi de kendi yazdığım fizik motoru üretiyor. Sesini açmak için bir videoya dokun.", en: "Balls, wheels and collapsing towers. My own physics engine makes both the picture and the sound. Tap a video to hear it." },
+    icon: "assets/taskin-ikon.webp",
+    color: "#3b3f8f",
+    items: [
+      { file: "assets/taskin-yikim",   title: { tr: "Sarkaç", en: "Wrecking ball" } },
+      { file: "assets/taskin-ezme",    title: { tr: "Pistonlar", en: "Pistons" } },
+      { file: "assets/taskin-raflar",  title: { tr: "Raflar", en: "Shelves" } },
+      { file: "assets/taskin-carklar", title: { tr: "Çarklar", en: "Wheels" } },
+      { file: "assets/taskin-katlar",  title: { tr: "Katlar", en: "Floors" } }
+    ],
+    links: [
+      { type: "youtube",   url: "https://www.youtube.com/@taskinfizik" },
+      { type: "instagram", url: "" }
+    ]
+  },
+
   // Uygulamalarım ("Teste katıl" linki olanlar kapalı testte)
   // phones: telefon çerçevesinde gösterilen dikey ekran görüntüleri (ortadaki ilk sırada). color: kutunun rengi. featured: öne çıkan uygulama.
   // short: dikey YouTube Short (yanında ayrı kutu). video: yatay YouTube videosu, görselin yerinde oynar.

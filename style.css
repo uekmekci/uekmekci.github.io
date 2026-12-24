@@ -112,12 +112,14 @@ a.tile:hover .arr,.social:hover .arr{transform:translateX(3px)}
 .t-app p{color:var(--muted);margin:14px 0 16px;flex:1;font-size:.98rem}
 .tag{font-size:.8rem;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.5)}
 .links{display:flex;gap:8px;flex-wrap:wrap}
-.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.9rem;font-weight:600;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);transition:background .2s,transform .2s var(--ease)}
+.links a,.links .lk-soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.9rem;font-weight:600;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);transition:background .2s,transform .2s var(--ease)}
 .links a:hover{background:#fff;transform:translateY(-1px)}
 .links a:active{transform:scale(.97)}
 .links .lk-play{background:var(--ink);color:#fff;border-color:var(--ink)}
 .links .lk-play:hover{background:#000}
 .links .play-logo{width:14px;height:16px}
+.lk-soc svg{width:18px;height:18px;fill:currentColor}
+.lk-soc.soon{opacity:.7;border-style:dashed}
 
 /* Teste katıl */
 .links .lk-test{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:.88rem;font-weight:600;padding:0 14px;border-radius:999px;
@@ -155,6 +157,20 @@ a.tile:hover .arr,.social:hover .arr{transform:translateX(3px)}
 .yt-face:hover img{transform:scale(1.03)}
 .yt-face .yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;transition:transform .2s var(--ease)}
 .yt-face:hover .yt-play{transform:scale(1.08)}
+
+/* Taşkın: kısa fizik videoları */
+.t-clips{grid-column:1/-1;padding:24px;--app:#8a8578;background:color-mix(in srgb,var(--app) 9%,rgba(255,255,255,.72))}
+.clips-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:14px 0 18px}
+.clips-bar p{color:var(--muted);max-width:680px;font-size:.98rem}
+.clip-stop{flex:none;min-height:44px;min-width:92px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.5);color:var(--muted);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:color .2s,background .2s}
+.clip-stop:hover{color:var(--ink);background:#fff}
+.clips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.clip button{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:18px;overflow:hidden;background:#111;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
+.clip button:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,30,25,.18)}
+.clip video{display:block;width:100%;height:100%;object-fit:cover}
+.clip figcaption{margin-top:8px;font-size:.88rem;font-weight:600}
+.ses{position:absolute;right:10px;bottom:10px;width:36px;height:36px;padding:8px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+[aria-pressed=true]>.ses .kapali,[aria-pressed=false]>.ses .acik{display:none}
 
 /* Video + YouTube */
 .t-video{grid-column:span 2;background:var(--ink)}
@@ -207,6 +223,8 @@ a.social:hover{transform:translateY(-2px);background:rgba(255,255,255,.85)}
   .t-yt .s-ico{margin:0}
   .t-yt .go{margin:0 0 0 auto}
   .social-head{flex-basis:100%}
+  .clips{grid-auto-columns:30%;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.25) transparent;margin:0 -24px;padding:4px 24px 8px;scroll-padding:0 24px}
+  .clip{scroll-snap-align:start}
 }
 @media (max-width:640px){
   .nav-links a:not(:first-child){display:none}
@@ -222,6 +240,10 @@ a.social:hover{transform:translateY(-2px);background:rgba(255,255,255,.85)}
   .t-play,.t-yt{padding:20px}
   .t-play .eyebrow{flex-basis:100%;order:3}
   .card-body{padding:18px}
+  .t-clips{padding:18px}
+  .clips-bar{flex-wrap:wrap;gap:12px}
+  .clips-bar p{flex-basis:100%}
+  .clips{grid-auto-columns:58%;margin:0 -18px;padding:4px 18px 8px;scroll-padding:0 18px}
   .status{order:3}
   .card-top>div:nth-child(2){flex:1 1 calc(100% - 66px)}   /* durum etiketi alt satıra insin, ad sıkışmasın */
   .nav-links .lang{min-height:44px;min-width:44px}
