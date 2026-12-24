@@ -135,7 +135,7 @@ window.SITE = {
   // Sosyal medya — url'yi doldurman yeterli. Tipler:
   // instagram, youtube, tiktok, x, linkedin, github, facebook, telegram, email, web
   socials: [
-    { type: "instagram", url: "https://www.instagram.com/crash.notes/" },   // örn: "https://instagram.com/kullaniciadi"
+    { type: "instagram", url: "" },   // örn: "https://instagram.com/kullaniciadi"
     { type: "youtube",   url: "https://www.youtube.com/channel/UCX2BWOb_jQo1RX1HVcXdi0A" },
     { type: "tiktok",    url: "" },
     { type: "x",         url: "" },
