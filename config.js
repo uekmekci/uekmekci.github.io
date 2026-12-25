@@ -126,12 +126,12 @@ window.SITE = {
       name: "Win Bar Desktop",
       subtitle: { tr: "Windows için masaüstü kabuğu", en: "Desktop shell for Windows" },
       status: { tr: "Yayında", en: "Live" },
-      description: { tr: "Görev çubuğu yerine rıhtım, başlatıcı, denetim merkezi, masaüstü saati ve hava kartı, pencere önizlemesi, ekran görüntüsü aracı. Ücretsiz ve açık kaynak.", en: "A dock instead of the taskbar, plus a launcher, control center, desktop clock and weather card, window previews and a screenshot tool. Free and open source." },
-      icon: "assets/liman-ikon.webp",
-      image: { tr: "assets/liman-ekran.webp", en: "assets/liman-ekran-en.webp" },
-      color: "#59556a",
+      description: { tr: "Görev çubuğu yerine üstünden güneşin geçtiği bir bar; başlatıcı, denetim merkezi, saat ve hava, dosya yöneticisi, hesap makinesi, ekran görüntüsü aracı. Rust ile yazıldı, ücretsiz ve açık kaynak.", en: "A bar the sun travels along instead of the taskbar, plus a launcher, control center, clock and weather, file manager, calculator and screenshot tool. Written in Rust, free and open source." },
+      icon: "assets/winbar-ikon.webp",
+      image: "assets/winbar-ekran.webp",
+      color: "#4a3550",
       short: "",
-      tags: ["Windows", "C#", "Açık kaynak"],
+      tags: ["Windows", "Rust", "Açık kaynak"],
       links: [
         { label: { tr: "Windows için indir", en: "Download for Windows" }, url: "https://github.com/uekmekci/win-bar-desktop/releases/latest/download/WinBarDesktop.exe" },
         { label: "GitHub", url: "https://github.com/uekmekci/win-bar-desktop" }
