@@ -143,6 +143,7 @@ window.SITE = {
   // instagram, youtube, tiktok, x, linkedin, github, facebook, telegram, email, web
   socials: [
     { type: "instagram", label: "crash.notes", url: "https://www.instagram.com/crash.notes/" },
+    { type: "instagram", label: "kahvemasasi.oyun", url: "https://www.instagram.com/kahvemasasi.oyun/" },
     { type: "youtube",   url: "https://www.youtube.com/channel/UCX2BWOb_jQo1RX1HVcXdi0A" },
     { type: "tiktok",    url: "" },
     { type: "x",         url: "" },
