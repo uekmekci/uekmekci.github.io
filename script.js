@@ -150,6 +150,8 @@
   // Taşkın videoları: görünürken sessiz döner, dokununca baştan ve sesli oynar
   const C = S.clips, cb = $("clips");
   if (C && cb) {
+    const F = C.feature;
+    const clip = (c) => `<figure class="clip"><button type="button" aria-pressed="false" aria-label="${esc(t(L(c.title) + " videosunun sesi", "Sound of the " + L(c.title) + " video"))}"><video src="${esc(c.file)}.mp4" poster="${esc(c.file)}.webp" muted loop playsinline preload="none"></video><svg class="ses" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="acik" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="kapali" d="m16 9.5 5 5m0-5-5 5"/></svg></button><figcaption>${esc(L(c.title))}</figcaption></figure>`;
     cb.style.setProperty("--app", C.color);
     cb.innerHTML = `
       <div class="card-top">
@@ -161,7 +163,8 @@
         }).join("")}</div>
       </div>
       <div class="clips-bar"><p>${esc(L(C.description))}</p><button type="button" class="clip-stop"></button></div>
-      <div class="clips">${C.items.map((c) => `<figure class="clip"><button type="button" aria-pressed="false" aria-label="${esc(t(L(c.title) + " videosunun sesi", "Sound of the " + L(c.title) + " video"))}"><video src="${esc(c.file)}.mp4" poster="${esc(c.file)}.webp" muted loop playsinline preload="none"></video><svg class="ses" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="acik" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="kapali" d="m16 9.5 5 5m0-5-5 5"/></svg></button><figcaption>${esc(L(c.title))}</figcaption></figure>`).join("")}</div>`;
+      ${F ? `<div class="clip-feature">${clip(F)}<div class="clip-cta"><h3>${esc(L(F.title))}</h3><p>${esc(L(F.text))}</p><a class="btn primary" href="${esc(F.url)}" target="_blank" rel="noopener">${icon("instagram").svg}${esc(L(F.cta))}</a></div></div>` : ""}
+      <div class="clips">${C.items.map(clip).join("")}</div>`;
     const vids = [...cb.querySelectorAll("video")], stop = cb.querySelector(".clip-stop"), seen = new Set();
     let off = matchMedia("(prefers-reduced-motion:reduce)").matches || !!navigator.connection?.saveData;
     const run = (v) => ((seen.has(v) && !off) || !v.muted ? v.play().catch(() => {}) : v.pause());

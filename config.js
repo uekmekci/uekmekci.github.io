@@ -34,6 +34,13 @@ window.SITE = {
     description: { tr: "Toplar, çarklar, yıkılan kuleler. Görüntüyü de sesi de kendi yazdığım fizik motoru üretiyor. Sesini açmak için bir videoya dokun.", en: "Balls, wheels and collapsing towers. My own physics engine makes both the picture and the sound. Tap a video to hear it." },
     icon: "assets/taskin-ikon.webp",
     color: "#3b3f8f",
+    feature: {
+      file: "assets/taskin-tanitim",
+      title: { tr: "On iki dünya, tek video", en: "Twelve worlds, one video" },
+      text: { tr: "Bir kabın içinden öbür dünyaya geçiyor, sahneler üst üste biniyor. Yeni videolar Instagram'da, @crash.notes hesabında.", en: "One world opens inside another and the scenes stack up. New videos go up on Instagram at @crash.notes." },
+      cta: { tr: "Instagram'da izle", en: "Watch on Instagram" },
+      url: "https://www.instagram.com/crash.notes/"
+    },
     items: [
       { file: "assets/taskin-yikim",   title: { tr: "Sarkaç", en: "Wrecking ball" } },
       { file: "assets/taskin-ezme",    title: { tr: "Pistonlar", en: "Pistons" } },
@@ -135,7 +142,7 @@ window.SITE = {
   // Sosyal medya — url'yi doldurman yeterli. Tipler:
   // instagram, youtube, tiktok, x, linkedin, github, facebook, telegram, email, web
   socials: [
-    { type: "instagram", url: "" },   // örn: "https://instagram.com/kullaniciadi"
+    { type: "instagram", label: "crash.notes", url: "https://www.instagram.com/crash.notes/" },
     { type: "youtube",   url: "https://www.youtube.com/channel/UCX2BWOb_jQo1RX1HVcXdi0A" },
     { type: "tiktok",    url: "" },
     { type: "x",         url: "" },
